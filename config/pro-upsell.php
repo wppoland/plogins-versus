@@ -24,11 +24,11 @@ return [
     'features'   => [
         [
             'en' => ['title' => 'Comparison page shortcode', 'desc' => 'The [versus_compare] shortcode renders a full table with price, SKU, stock, weight, dimensions and product attributes.'],
-            'pl' => ['title' => 'Shortcode strony porównania', 'desc' => 'Shortcode [versus_compare] renderuje pełną tabelę z ceną, SKU, stanem, wagą, wymiarami i atrybutami produktu.'],
+            'pl' => ['title' => 'Shortcode strony porównania', 'desc' => 'Shortcode [versus_compare] wyświetla pełną tabelę z ceną, SKU, stanem magazynowym, wagą, wymiarami i atrybutami produktu.'],
         ],
         [
             'en' => ['title' => 'Configurable rows', 'desc' => 'Toggle which table rows appear (price, SKU, stock, weight, dimensions, description, attributes) under Products > Versus Pro.'],
-            'pl' => ['title' => 'Konfigurowalne wiersze', 'desc' => 'Włącz/wyłącz wiersze tabeli (cena, SKU, stan, waga, wymiary, opis, atrybuty) w Products > Versus Pro.'],
+            'pl' => ['title' => 'Konfigurowalne wiersze', 'desc' => 'Wybierz, które wiersze tabeli się pokazują (cena, SKU, stan magazynowy, waga, wymiary, opis, atrybuty), w Produkty > Versus Pro.'],
         ],
         [
             'en' => ['title' => 'Sticky compare bar', 'desc' => 'A bar at the bottom of shop and category pages, preview selected products and jump to the full comparison.'],
@@ -40,7 +40,7 @@ return [
         ],
         [
             'en' => ['title' => 'Category-scoped compare', 'desc' => 'Optionally restrict additions to products sharing at least one WooCommerce category with the first item in the set.'],
-            'pl' => ['title' => 'Porównania w kategorii', 'desc' => 'Opcjonalnie ogranicz dodawanie do produktów z tej samej kategorii WooCommerce co pierwszy element listy.'],
+            'pl' => ['title' => 'Porównania w kategorii', 'desc' => 'Opcjonalnie ogranicz dodawanie do produktów, które mają co najmniej jedną wspólną kategorię WooCommerce z pierwszym produktem w porównaniu.'],
         ],
     ],
 ];
