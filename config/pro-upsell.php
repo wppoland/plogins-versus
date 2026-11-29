@@ -17,10 +17,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'The features below ship in the current PRO release.',
-        'pl' => 'Poniższe funkcje są dostępne w bieżącym wydaniu PRO.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Comparison page shortcode', 'desc' => 'The [versus_compare] shortcode renders a full table with price, SKU, stock, weight, dimensions and product attributes.'],
