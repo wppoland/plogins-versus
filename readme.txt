@@ -1,6 +1,6 @@
 === Versus - Product Compare for WooCommerce ===
 Contributors: motylanogha
-Tags: woocommerce, product compare, compare products, product comparison, comparison table
+Tags: product compare, woocommerce compare, compare products, product comparison, comparison table
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
