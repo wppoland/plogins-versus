@@ -143,6 +143,12 @@ Comparison data stays inside your WordPress database: a custom `{prefix}versus_c
 
 Versus is fully translatable and ships the `plogins-versus.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Versus stores each shopper's compare list (product IDs tied to a user ID or a guest session ID) in its own database table and sets one cookie for guests; it sends no data off-site.
+
+Full details: [plogins.com/plogins-versus/privacy/](https://plogins.com/plogins-versus/privacy/)
+
 == Changelog ==
 
 = 1.0.35 =
