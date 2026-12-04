@@ -669,3 +669,13 @@ msgstr ""
 #, php-format
 #~ msgid "od %d zł/rok"
 #~ msgstr "od %d zł/rok"
+
+#: src/Service/VersusService.php:140
+#: src/Service/VersusService.php:154
+#: src/Service/VersusService.php:178
+msgid "Compare list"
+msgstr ""
+
+#: src/Service/VersusService.php:181
+msgid "Product ID"
+msgstr ""

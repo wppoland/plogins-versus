@@ -27,6 +27,8 @@ final class VersusService implements HasHooks
 
     private const SHORTCODE = 'versus';
 
+    public const PRUNE_HOOK = 'versus_prune_guests';
+
     private const WISHLIST_ACTION = 'versus_compare_wishlist';
 
     private ?CompareEngine $engine = null;
@@ -85,6 +87,12 @@ final class VersusService implements HasHooks
 
     public function registerHooks(): void
     {
+        add_filter('wp_privacy_personal_data_exporters', [$this, 'registerExporter']);
+        add_filter('wp_privacy_personal_data_erasers', [$this, 'registerEraser']);
+        add_action('delete_user', [$this->repository, 'clearForUser']);
+        add_action(self::PRUNE_HOOK, [$this, 'pruneGuests']);
+        add_action('init', [$this, 'schedulePrune']);
+
         if ($this->engine instanceof CompareEngine) {
             $this->engine->registerHooks();
 
@@ -105,6 +113,92 @@ final class VersusService implements HasHooks
         // TODO: storefront-kit < 1.4.0 has no CompareEngine. Bump the
         // `wppoland/storefront-kit` constraint (composer update) to enable the
         // comparison. No hooks are registered until the engine is present.
+    }
+
+    /**
+     * Guest rows are keyed by the cookie only, which lives six months.
+     */
+    public function schedulePrune(): void
+    {
+        if (! wp_next_scheduled(self::PRUNE_HOOK)) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', self::PRUNE_HOOK);
+        }
+    }
+
+    public function pruneGuests(): void
+    {
+        $this->repository->pruneGuestsOlderThan(gmdate('Y-m-d H:i:s', time() - MONTH_IN_SECONDS * 6));
+    }
+
+    /**
+     * @param array<string, array<string, mixed>> $exporters
+     * @return array<string, array<string, mixed>>
+     */
+    public function registerExporter(array $exporters): array
+    {
+        $exporters['versus'] = [
+            'exporter_friendly_name' => __('Compare list', 'plogins-versus'),
+            'callback'               => [$this, 'export'],
+        ];
+
+        return $exporters;
+    }
+
+    /**
+     * @param array<string, array<string, mixed>> $erasers
+     * @return array<string, array<string, mixed>>
+     */
+    public function registerEraser(array $erasers): array
+    {
+        $erasers['versus'] = [
+            'eraser_friendly_name' => __('Compare list', 'plogins-versus'),
+            'callback'             => [$this, 'erase'],
+        ];
+
+        return $erasers;
+    }
+
+    /**
+     * The compare list is capped to a few items, so one page holds it all.
+     *
+     * @return array{data: list<array<string, mixed>>, done: bool}
+     */
+    public function export(string $email, int $page = 1): array
+    {
+        $user = get_user_by('email', $email);
+        $ids  = $user instanceof \WP_User ? $this->repository->findProductIds($user->ID, null) : [];
+
+        if ($ids === []) {
+            return ['data' => [], 'done' => true];
+        }
+
+        return [
+            'data' => [[
+                'group_id'    => 'versus-compare',
+                'group_label' => __('Compare list', 'plogins-versus'),
+                'item_id'     => 'versus-compare-' . $user->ID,
+                'data'        => array_map(
+                    static fn (int $id): array => ['name' => __('Product ID', 'plogins-versus'), 'value' => (string) $id],
+                    $ids,
+                ),
+            ]],
+            'done' => true,
+        ];
+    }
+
+    /**
+     * @return array{items_removed: bool, items_retained: bool, messages: list<string>, done: bool}
+     */
+    public function erase(string $email, int $page = 1): array
+    {
+        $user    = get_user_by('email', $email);
+        $removed = $user instanceof \WP_User && $this->repository->findProductIds($user->ID, null) !== [];
+
+        if ($removed) {
+            $this->repository->clear($user->ID, null);
+        }
+
+        return ['items_removed' => $removed, 'items_retained' => false, 'messages' => [], 'done' => true];
     }
 
     /**

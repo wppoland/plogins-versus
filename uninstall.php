@@ -24,6 +24,9 @@ function versus_uninstall_site(): void
     delete_option('versus_db_version');
     delete_option('versus_flush_rewrite');
 
+    // Cron is per site, and a delete can arrive without a deactivation.
+    wp_clear_scheduled_hook('versus_prune_guests');
+
     // Drop the plugin's own compare-items table. The name is built from the WP
     // table prefix and a fixed, plugin-owned suffix; it is not user input.
     // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange

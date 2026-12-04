@@ -71,7 +71,7 @@ require __DIR__ . '/../uninstall.php';
 
 $expected = ['user:versus_pro_banner_dismissed'];
 foreach ([1, 2, 3] as $site) {
-    array_push($expected, "{$site}:versus_settings", "{$site}:versus_db_version", "{$site}:versus_flush_rewrite", "{$site}:query:DROP TABLE IF EXISTS {$px($site)}versus_compare_items");
+    array_push($expected, "{$site}:versus_settings", "{$site}:versus_db_version", "{$site}:versus_flush_rewrite", "{$site}:cron:versus_prune_guests", "{$site}:query:DROP TABLE IF EXISTS {$px($site)}versus_compare_items");
 }
 sort($expected);
 sort($deleted);
