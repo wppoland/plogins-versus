@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: versus 0.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/versus\n"
-"POT-Creation-Date: 2026-11-27T18:33:36+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:49:59+00:00\n"
 "PO-Revision-Date: 2026-06-15 00:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Polish <pl@li.org>\n"
@@ -589,6 +589,12 @@ msgid_plural "Only the first %d are compared."
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:514
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid ""
 #~ "Adds a Compare tab inside My Account so signed-in customers can return to "
