@@ -187,6 +187,25 @@ final class CompareRepository implements CompareRepositoryContract
         );
     }
 
+    public function clearForUser(int $userId): void
+    {
+        $this->clear($userId, null);
+    }
+
+    /**
+     * Delete guest rows (session id, no user) created before the given GMT time.
+     */
+    public function pruneGuestsOlderThan(string $gmt): int
+    {
+        return (int) $this->wpdb->query(
+            $this->wpdb->prepare(
+                'DELETE FROM %i WHERE session_id IS NOT NULL AND created_at < %s',
+                $this->tableName(),
+                $gmt,
+            ),
+        );
+    }
+
     private function oldestRowId(?int $userId, ?string $sessionId): ?int
     {
         if ($userId !== null) {

@@ -4,7 +4,7 @@ Tags: product compare, woocommerce compare, compare products, product comparison
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.35
+Stable tag: 1.0.36
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -145,11 +145,15 @@ Versus is fully translatable and ships the `plogins-versus.pot` template. Transl
 
 == Privacy ==
 
-Versus stores each shopper's compare list (product IDs tied to a user ID or a guest session ID) in its own database table and sets one cookie for guests; it sends no data off-site.
+Versus stores each shopper's compare list (product IDs tied to a user ID or a guest session ID) in its own database table and sets one cookie for guests (versus_compare_session, six months); it sends no data off-site. A logged-in shopper's list is included in the WordPress export and erase tools and is removed when the user is deleted. Guest lists older than six months are deleted by a daily task.
 
 Full details: [plogins.com/plogins-versus/privacy/](https://plogins.com/plogins-versus/privacy/)
 
 == Changelog ==
+
+= 1.0.36 =
+* Fixed: a shopper's compare list is now part of the WordPress personal data export and erase tools, and is deleted with the user account.
+* Fixed: guest compare lists older than the six month cookie are now deleted by a daily task instead of staying forever.
 
 = 1.0.35 =
 * Removed an unused field from the PRO notice config that still carried old release wording.

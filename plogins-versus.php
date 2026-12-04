@@ -3,7 +3,7 @@
  * Plugin Name:       Versus - Product Compare for WooCommerce
  * Plugin URI:        https://plogins.com/plogins-versus/
  * Description:        Fast, accessible product comparison for WooCommerce - compare table with difference highlighting, guest + customer lists, no jQuery
- * Version:           1.0.35
+ * Version:           1.0.36
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -25,7 +25,7 @@ namespace Versus;
 
 defined('ABSPATH') || exit;
 
-const VERSION     = '1.0.35';
+const VERSION     = '1.0.36';
 const PLUGIN_FILE = __FILE__;
 
 define('VERSUS_DIR', plugin_dir_path(__FILE__));
@@ -37,6 +37,10 @@ require_once __DIR__ . '/autoload.php';
 // the same one-off rewrite flush the Migrator requests on install.
 register_activation_hook(__FILE__, static function (): void {
     update_option('versus_flush_rewrite', 1, false);
+});
+
+register_deactivation_hook(__FILE__, static function (): void {
+    wp_clear_scheduled_hook('versus_prune_guests');
 });
 
 // HPOS + cart/checkout blocks compatibility.
