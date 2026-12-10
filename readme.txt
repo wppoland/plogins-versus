@@ -4,7 +4,7 @@ Tags: product compare, woocommerce compare, compare products, product comparison
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.36
+Stable tag: 1.0.37
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -151,6 +151,9 @@ Versus stores each shopper's compare list (product IDs tied to a user ID or a gu
 Full details: [plogins.com/plogins-versus/privacy/](https://plogins.com/plogins-versus/privacy/)
 
 == Changelog ==
+
+= 1.0.37 =
+* Readme: weight and dimension rows listed for Versus Pro; PRO upsell card matches the registry.
 
 = 1.0.36 =
 * Fixed: a shopper's compare list is now part of the WordPress personal data export and erase tools, and is deleted with the user account.
