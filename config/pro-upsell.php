@@ -23,8 +23,8 @@ return [
             'pl' => ['title' => 'Shortcode strony porównania', 'desc' => 'Shortcode [versus_compare] wyświetla pełną tabelę z ceną, SKU, stanem magazynowym, wagą, wymiarami i atrybutami produktu.'],
         ],
         [
-            'en' => ['title' => 'Configurable rows', 'desc' => 'Toggle which table rows appear (price, SKU, stock, weight, dimensions, description, attributes) under Products > Versus Pro.'],
-            'pl' => ['title' => 'Konfigurowalne wiersze', 'desc' => 'Wybierz, które wiersze tabeli się pokazują (cena, SKU, stan magazynowy, waga, wymiary, opis, atrybuty), w Produkty > Versus Pro.'],
+            'en' => ['title' => 'Weight and dimension rows', 'desc' => 'Add weight and dimension rows to the comparison table, toggled under Products > Versus Pro next to the free row settings.'],
+            'pl' => ['title' => 'Wiersze wagi i wymiarów', 'desc' => 'Dodaj do tabeli porównania wiersze wagi i wymiarów produktu, włączane w Produkty > Versus Pro obok ustawień wierszy z wersji darmowej.'],
         ],
         [
             'en' => ['title' => 'Sticky compare bar', 'desc' => 'A bar at the bottom of shop and category pages, preview selected products and jump to the full comparison.'],

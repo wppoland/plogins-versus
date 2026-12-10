@@ -67,12 +67,13 @@ Included in Versus:
 * Side-by-side table
 * Difference highlighting
 * Guest and customer lists
+* Configurable rows and product attributes
 * Product cap
 
 Versus Pro adds:
 
 * Comparison page shortcode
-* Configurable rows
+* Weight and dimension rows
 * Sticky compare bar
 * Comparison export
 * Category-scoped compare
