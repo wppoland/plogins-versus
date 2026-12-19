@@ -57,6 +57,8 @@ Adding or removing a product is a single nonce-verified AJAX request; no full pa
 
 * [Shortlist - Wishlist for WooCommerce](https://plogins.com/plogins-shortlist/) - with two or more products on the wishlist, a "Compare these" button opens them in the comparison table, up to your maximum products setting.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Versus Pro ==
 
 Versus Pro is a separate paid plugin that extends Versus.
